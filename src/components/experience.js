@@ -1,240 +1,278 @@
 import React from "react";
 import styled from "styled-components";
 import { BsPatchCheckFill } from "react-icons/bs";
+import {
+  FaLaptopCode,
+  FaServer,
+  FaDatabase,
+  FaPlug,
+  FaTools,
+  FaPython,
+  FaRobot,
+} from "react-icons/fa";
+
+const PRIMARY_GROUPS = [
+  {
+    title: "Frontend",
+    icon: <FaLaptopCode />,
+    skills: [
+      "React.js (SPA)",
+      "Next.js",
+      "React Native",
+      "React Router",
+      "Redux",
+      "Zustand",
+      "Tailwind CSS",
+      "Axios",
+      "Vite",
+      "JavaScript (ES6+)",
+      "HTML5",
+      "CSS3",
+    ],
+  },
+  {
+    title: "Backend",
+    icon: <FaServer />,
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Python",
+      "FastAPI",
+      "RESTful APIs",
+      "Middleware Development",
+      "JWT Authentication",
+      "Bcrypt.js",
+      "Multer",
+    ],
+  },
+  {
+    title: "Databases",
+    icon: <FaDatabase />,
+    skills: [
+      "MongoDB",
+      "Mongoose",
+      "GraphQL",
+      "PostgreSQL",
+      "MSSQL",
+      "SQLite",
+      "SQL",
+    ],
+  },
+  {
+    title: "AI & Automation Tools",
+    icon: <FaRobot />,
+    skills: [
+      "Generative AI (Prompt Engineering, LLM APIs)",
+      "Agentic AI",
+      "GitHub Copilot",
+      "Claude Code",
+      "Cursor",
+    ],
+  },
+];
+
+const SECONDARY_GROUPS = [
+  {
+    title: "Integrations",
+    icon: <FaPlug />,
+    skills: ["Razorpay (Webhooks)", "Zoom API", "Google Meet API", "Twilio"],
+  },
+  {
+    title: "Tools & CI/CD",
+    icon: <FaTools />,
+    skills: ["Git", "GitHub", "GitHub Actions (CI/CD)"],
+  },
+  {
+    title: "Python & Libraries",
+    icon: <FaPython />,
+    skills: ["Pandas", "NumPy", "Pydantic"],
+  },
+];
+
+const SkillCardView = ({ group }) => (
+  <SkillCard>
+    <CardHeader>
+      <HeaderLeft>
+        <IconBox>{group.icon}</IconBox>
+        <CardTitle>{group.title}</CardTitle>
+      </HeaderLeft>
+      <CountBadge>{group.skills.length}</CountBadge>
+    </CardHeader>
+
+    <SkillsList>
+      {group.skills.map((skill) => (
+        <SkillItem key={skill}>
+          <BsPatchCheckFill className="check_icon" />
+          <span>{skill}</span>
+        </SkillItem>
+      ))}
+    </SkillsList>
+  </SkillCard>
+);
+
 const Experience = () => {
   return (
-    <Wrapper>
-      <ExperienceSection id="experience">
-        <h5>Skills I Have</h5>
-        <h2>My Tech Knowledge</h2>
-        <ExperienceContainer className="container experience_container">
-          {/* Front - end Experience */}
-          <FrontEndDiv className="front-end_experience">
-            <ExpTitle>Front-end Development</ExpTitle>
-            <ExpContent className="experience_content">
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>HTML</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>CSS</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>JavaScript</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>Bootstrap</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>Tailwind CSS</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>React JS</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>React Native</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-              </ExpDetails>
-              {/* <ExpDetails className="experience_details"> */}
-              {/* <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>Gatsby JS</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-                Begineer
-              </ExpDetails> */}
-            </ExpContent>
-          </FrontEndDiv>
-          {/* Backend Experience */}
-          <BackEndDiv className="backend_experience">
-            <ExpTitle>Backend Development</ExpTitle>
-            <ExpContent className="experience_content">
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>Node JS</h4>
-                  <small className="small_text">Experienced</small>
-                </div>
-              </ExpDetails>
+    <section id="experience">
+      <h5>What Skills I Have</h5>
+      <h2>Technical Skills</h2>
+      <SkillsWrapper className="container">
+        <TwoColGrid>
+          {PRIMARY_GROUPS.map((group) => (
+            <SkillCardView key={group.title} group={group} />
+          ))}
+        </TwoColGrid>
 
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>Python</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-              </ExpDetails>
-
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>Mongo DB</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-              </ExpDetails>
-
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  <h4>My SQL</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-              </ExpDetails>
-
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>MS SQL</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-              </ExpDetails>
-
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>Sqlite</h4>
-                  <small className="small_text">Intermediate</small>
-                </div>
-              </ExpDetails>
-
-              <ExpDetails className="experience_details">
-                <BsPatchCheckFill className="icon" />
-                <div>
-                  {" "}
-                  <h4>Graph QL</h4>
-                  <small className="small_text">Begineer</small>
-                </div>
-              </ExpDetails>
-
-            </ExpContent>
-          </BackEndDiv>
-        </ExperienceContainer>
-      </ExperienceSection>
-    </Wrapper>
+        <ThreeColGrid>
+          {SECONDARY_GROUPS.map((group) => (
+            <SkillCardView key={group.title} group={group} />
+          ))}
+        </ThreeColGrid>
+      </SkillsWrapper>
+    </section>
   );
 };
 
 export default Experience;
-const Wrapper = styled.div`
-  margin-top: 4rem;
-`;
-const ExperienceSection = styled.section`
-  /* height: 100vh; */
-`;
 
-const ExperienceContainer = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 2rem;
-
-  @media screen and (max-width: 1024px) {
-    grid-template-columns: 1fr;
-  }
-  @media screen and (max-width: 600px) {
-    gap: 1rem;
-  }
-`;
-
-const FrontEndDiv = styled.div`
-  background: var(--color-bg-variant);
-  padding: 2.4rem 5rem;
-  border-radius: 2rem;
-  border: 2px solid transparent;
-  transition: var(--transition);
-  &:hover {
-    border-color: var(--color-primary-variant);
-    cursor: pointer;
-    background: transparent;
-  }
-  @media screen and (max-width: 1024px) {
-    width: 80%;
-    padding: 2rem;
-    margin: 0 auto;
-  }
-  @media screen and (max-width: 600px) {
-    /* width: 80%; */
-    padding: 2rem 1rem;
-  }
-`;
-const BackEndDiv = styled.div`
-  background: var(--color-bg-variant);
-  padding: 2.4rem 5rem;
-  border-radius: 2rem;
-  border: 2px solid transparent;
-  transition: var(--transition);
-  &:hover {
-    border-color: var(--color-primary-variant);
-    cursor: pointer;
-    background: transparent;
-  }
-  @media screen and (max-width: 1024px) {
-    width: 80%;
-    padding: 2rem;
-    margin: 0 auto;
-  }
-  @media screen and (max-width: 600px) {
-    /* width: 80%; */
-    padding: 2rem 1rem;
-  }
-`;
-const ExpTitle = styled.h3`
-  text-align: center;
-  margin-bottom: 2rem;
-  color: var(--color-primary);
-`;
-
-const ExpContent = styled.article`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  row-gap: 2rem;
-  @media screen and (max-width: 1024px) {
-    padding: 1rem;
-  }
-  @media screen and (max-width: 600px) {
-    padding: 0.5rem;
-    gap: 1rem;
-  }
-`;
-
-const ExpDetails = styled.article`
+const SkillsWrapper = styled.div`
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 1.5rem;
+`;
 
-  .icon {
-    margin-top: 5px;
+const TwoColGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+`;
+
+const ThreeColGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+
+  @media (max-width: 1024px) and (min-width: 641px) {
+    grid-template-columns: repeat(2, 1fr);
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+`;
+
+const SkillCard = styled.article`
+  background: var(--color-bg-variant);
+  padding: 1.65rem 1.75rem;
+  border-radius: 1.25rem;
+  border: 1.5px solid rgba(77, 181, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--color-primary-variant);
+    background: rgba(44, 44, 108, 0.56);
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 600px) {
+    padding: 1.35rem 1.2rem;
+  }
+`;
+
+const CardHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(77, 181, 255, 0.16);
+`;
+
+const HeaderLeft = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+`;
+
+const IconBox = styled.span`
+  width: 38px;
+  height: 38px;
+  border-radius: 0.7rem;
+  background: rgba(77, 181, 255, 0.14);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+`;
+
+const CardTitle = styled.h3`
+  margin: 0;
+  text-align: left;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-white);
+`;
+
+const CountBadge = styled.span`
+  background: rgba(31, 31, 58, 0.75);
+  color: var(--color-primary);
+  border: 1px solid rgba(77, 181, 255, 0.25);
+  min-width: 28px;
+  height: 26px;
+  padding: 0 0.5rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const SkillsList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 0.65rem;
+`;
+
+const SkillItem = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: rgba(31, 31, 58, 0.75);
+  border: 1px solid rgba(77, 181, 255, 0.22);
+  padding: 0.42rem 0.85rem;
+  border-radius: 2rem;
+  font-size: 0.84rem;
+  line-height: 1.25;
+  color: var(--color-white);
+  transition: var(--transition);
+
+  .check_icon {
     color: var(--color-primary);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+    background: rgba(77, 181, 255, 0.14);
   }
 `;

@@ -5,45 +5,72 @@
   outline: none;
   list-style: none;
   text-decoration: none;
-  font-family: Poppins, sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 :root {
-  /* Variables for colors */
+  /* Color palette */
   --color-bg: #1f1f3a;
   --color-bg-variant: #2c2c6c;
   --color-primary: #4db5ff;
   --color-primary-variant: rgba(77, 181, 255, 0.4);
   --color-white: #fff;
-  --color-light: rgba(255, 255, 255, 0.6);
+  --color-light: rgba(255, 255, 255, 0.68);
+  --color-accent: #7ed0ff;
 
-  /* Variables for container width */
-  --container-width-lg: 75%;
-  --container-width-md: 86%;
-  --container-width-sm: 90%;
+  /* Container widths */
+  --container-width-lg: 78%;
+  --container-width-md: 88%;
+  --container-width-sm: 92%;
 
   /* Transitions */
-  --transition: all 0.5s ease;
+  --transition: all 0.35s ease;
 }
 
-/* Scroll Behaviour */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
-/* Body stylings */
 body {
   background: var(--color-bg);
+  background-image: radial-gradient(
+      circle at 15% 10%,
+      rgba(77, 181, 255, 0.08),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 85% 45%,
+      rgba(77, 181, 255, 0.06),
+      transparent 40%
+    );
   color: var(--color-white);
+  line-height: 1.65;
+  overflow-x: hidden;
 }
 
-/* Styling for Containers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(77, 181, 255, 0.45);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
 .container {
   width: var(--container-width-lg);
   margin: 0 auto;
 }
 
-/* stylings for Text-content */
 h1,
 h2,
 h3,
@@ -53,30 +80,41 @@ h5 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: 2.6rem;
+  line-height: 1.2;
 }
 
-section > h2,
+section {
+  margin-top: 6rem;
+  scroll-margin-top: 2rem;
+}
+
 section > h5 {
   text-align: center;
   color: var(--color-light);
-}
-h3 {
-  text-align: center;
-  color: var(--color-primary);
-  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 section > h2 {
+  text-align: center;
   color: var(--color-primary);
   margin-bottom: 3rem;
+  font-size: 2rem;
 }
 
+h3 {
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+}
+
+.text-light,
 .text--light {
   color: var(--color-light);
 }
 
-/* Anchor Tag stylings */
 a {
   color: var(--color-primary);
   transition: var(--transition);
@@ -86,53 +124,66 @@ a:hover {
   color: var(--color-white);
 }
 
-/* Button Stylings */
 .btn {
   width: max-content;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--color-primary);
-  padding: 0.75rem 1.2rem;
-  border-radius: 0.4rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 0.5rem;
   cursor: pointer;
   border: 1.5px solid var(--color-primary);
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
   transition: var(--transition);
 }
 
 .btn:hover {
-  background: var(--color-primary);
+  background: var(--color-white);
   color: var(--color-bg);
   border-color: transparent;
+  transform: translateY(-2px);
 }
 
-/* Primary Button */
 .btn-primary {
   background: var(--color-primary);
   color: var(--color-bg);
 }
 
-/* Image stylings */
+.btn-primary:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
 img {
   display: block;
   width: 100%;
   object-fit: cover;
 }
 
-/* Media Queries for Medium sized devices*/
 @media (max-width: 1024px) {
   .container {
     width: var(--container-width-md);
   }
   section {
-    margin-top: 6rem;
+    margin-top: 5rem;
   }
 }
 
-/* Media Queries for Small sized devices*/
 @media (max-width: 600px) {
   .container {
-    width: var(--container-width-ms);
+    width: var(--container-width-sm);
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  section {
+    margin-top: 4rem;
   }
   section > h2 {
     margin-bottom: 2rem;
+    font-size: 1.65rem;
   }
 }

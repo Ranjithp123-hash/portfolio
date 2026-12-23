@@ -1,15 +1,28 @@
 import React from "react";
 import styled from "styled-components";
-import Ranjith from "../Assets/ranjith_CV_Feb2026.pdf";
+import { FiDownload, FiEye } from "react-icons/fi";
+import RanjithResume from "../Assets/Ranjith_Kumar_Petlu_Resume.pdf";
 
 const CTA = () => {
   return (
     <Wrapper>
       <div className="cta">
-        <a href={Ranjith} download className="btn">
-          Download CV
+        <a
+          href={RanjithResume}
+          download="Ranjith_Kumar_Petlu_Resume.pdf"
+          className="btn"
+        >
+          <FiDownload /> Download CV
         </a>
-        <a href="#contact" className="btn btn_primary">
+        <a
+          href={RanjithResume}
+          target="_blank"
+          rel="noreferrer"
+          className="btn"
+        >
+          <FiEye /> View Resume
+        </a>
+        <a href="#contact" className="btn btn-primary">
           Let's Talk
         </a>
       </div>
@@ -18,12 +31,14 @@ const CTA = () => {
 };
 
 export default CTA;
+
 const Wrapper = styled.div`
   .cta {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 2.6rem;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    gap: 1rem;
   }
 `;
